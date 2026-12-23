@@ -3,8 +3,8 @@
 # Imagens travadas pelo digest do índice multi-arquitetura: a mesma tag pode apontar para outra imagem amanhã, e o que
 # o CI testou tem de ser o que o Render publica. O Dependabot (ecossistema docker) sobe tag e digest juntos; o uv é um
 # estágio com nome, e não um --mount=from=<imagem>, porque o Dependabot só lê as linhas FROM.
-FROM ghcr.io/astral-sh/uv:0.13@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
-FROM python:3.14-slim@sha256:930e1abba7c4e8f96ed93e8012c35d174d7732752731bbd5e8e757d7ec6f3966
+FROM ghcr.io/astral-sh/uv:0.14@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_NO_CACHE=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy \
     PATH=/srv/.venv/bin:$PATH
 WORKDIR /srv
